@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Operations Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Acme&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Menu Options View -->
+        <div id="menuView" class="view active">
+            <div class="options-list">
+                <h1>Select an Option</h1>
+                <button class="option-btn" data-option="1">
+                    <span>Check if a number is perfect</span>
+                </button>
+                <button class="option-btn" data-option="2">
+                    <span>Generate squares or cubes up to n</span>
+                </button>
+                <button class="option-btn" data-option="3">
+                    <span>Invert a number</span>
+                </button>
+                <button class="option-btn" data-option="4">
+                    <span>Check if a number is a palindrome</span>
+                </button>
+                <button class="option-btn" data-option="5">
+                    <span>Count occurrences of a digit</span>
+                </button>
+                <button class="option-btn" data-option="6">
+                    <span>Convert a number to binary</span>
+                </button>
+                <button class="option-btn" data-option="7">
+                    <span>Check if prime, even, or odd</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Input Forms View -->
+        <div id="formView" class="view">
+            <button class="back-btn" onclick="handleMenu.goBack()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            
+            <div class="form-container">
+                <!-- Option 1: Perfect Number -->
+                <form id="form-1" class="form hidden">
+                    <h2>Check if a number is perfect</h2>
+                    <input type="number" id="input-1" placeholder="Enter a number" required>
+                    <button type="button" onclick="handleMenu.execute(1)">Check</button>
+                    <div id="result-1" class="result"></div>
+                </form>
+
+                <!-- Option 2: Squares or Cubes -->
+                <form id="form-2" class="form hidden">
+                    <h2>Generate squares or cubes up to n</h2>
+                    <input type="number" id="input-2" placeholder="Enter a number (n)" required>
+                    <button type="button" onclick="handleMenu.execute(2)">Generate</button>
+                    <div id="result-2" class="result"></div>
+                </form>
+
+                <!-- Option 3: Invert Number -->
+                <form id="form-3" class="form hidden">
+                    <h2>Invert a number</h2>
+                    <input type="number" id="input-3" placeholder="Enter a number" required>
+                    <button type="button" onclick="handleMenu.execute(3)">Invert</button>
+                    <div id="result-3" class="result"></div>
+                </form>
+
+                <!-- Option 4: Palindrome -->
+                <form id="form-4" class="form hidden">
+                    <h2>Check if a number is a palindrome</h2>
+                    <input type="number" id="input-4" placeholder="Enter a number" required>
+                    <button type="button" onclick="handleMenu.execute(4)">Check</button>
+                    <div id="result-4" class="result"></div>
+                </form>
+
+                <!-- Option 5: Count Digit Occurrences -->
+                <form id="form-5" class="form hidden">
+                    <h2>Count occurrences of a digit</h2>
+                    <input type="number" id="input-5-num" placeholder="Enter a number" required>
+                    <input type="number" id="input-5-digit" placeholder="Enter a digit to count" min="0" max="9" required>
+                    <button type="button" onclick="handleMenu.execute(5)">Count</button>
+                    <div id="result-5" class="result"></div>
+                </form>
+
+                <!-- Option 6: Convert to Binary -->
+                <form id="form-6" class="form hidden">
+                    <h2>Convert a number to binary</h2>
+                    <input type="number" id="input-6" placeholder="Enter a number" required>
+                    <button type="button" onclick="handleMenu.execute(6)">Convert</button>
+                    <div id="result-6" class="result"></div>
+                </form>
+
+                <!-- Option 7: Prime, Even, Odd -->
+                <form id="form-7" class="form hidden">
+                    <h2>Check if prime, even, or odd</h2>
+                    <input type="number" id="input-7" placeholder="Enter a number" required>
+                    <button type="button" onclick="handleMenu.execute(7)">Check</button>
+                    <div id="result-7" class="result"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize menu on page load
+        document.addEventListener('DOMContentLoaded', handleMenu.init);
+    </script>
+</body>
+</html>
